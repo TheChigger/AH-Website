@@ -401,6 +401,12 @@ html body #jw-element-825007784 .jw-column:has(#jw-element-826404931) .jw-elemen
     width: min(70%, 220px) !important;
   }
 
+  html body #jw-element-825574326 {
+    width: calc(100% - 24px) !important;
+    margin: 16px auto 24px auto !important;
+    padding: 20px !important;
+  }
+
   html body .jw-strip:has(#jw-element-824299068) .jw-strip__content,
   html body .jw-strip:has(#jw-element-824299073) .jw-strip__content,
   html body .jw-strip:has(#jw-element-824915886) .jw-strip__content,

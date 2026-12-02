@@ -1,14 +1,12 @@
 /* ==========================================================================
    src/shop.css
-   Fixes unreadable text on /my-shop and /product/* pages using Webador's live
-   .jw-product, .product-gallery__content, and .product-page selectors.
+   Fixes unreadable text on /my-shop, /product/*, /cart, checkout/payment steps,
+   /complete-order/* confirmation pages, and /account/* pages.
    ========================================================================== */
 
 .jw-product,
 .jw-element-product,
 .product-gallery__content,
-.product-page,
-.product-page__content,
 .jw-cart-page {
   background: var(--ah-surface) !important;
   backdrop-filter: blur(var(--ah-blur)) !important;
@@ -73,14 +71,154 @@
 
 @media (max-width: 768px) {
   .jw-product,
-  .jw-element-product,
-  .product-page {
+  .jw-element-product {
     padding: var(--ah-card-pad-mobile) !important;
   }
 
   .jw-product .product__add-to-cart,
   .jw-element-product .jw-btn,
   .product-page .jw-btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Webador Payment, Order Confirmation (/complete-order/*), Cart (/cart),
+   Checkout (/cart/*, [data-checkout-step]), Product Detail (/product/*),
+   and Customer Account (/account/*) frosted reading surface
+   -------------------------------------------------------------------------- */
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content-container,
+html body .jw-strip:has(.jw-webshop-form) .jw-strip__content-container,
+html body .jw-strip:has([data-checkout-step]) .jw-strip__content-container,
+html body .jw-strip:has(.account-page) .jw-strip__content-container,
+html body .jw-strip:has(.product-page) .jw-strip__content-container {
+  padding: 28px 20px 44px 20px !important;
+}
+
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content,
+html body .jw-strip:has(.jw-webshop-form) .jw-strip__content,
+html body .jw-strip:has([data-checkout-step]) .jw-strip__content,
+html body .jw-strip:has(.account-page) .jw-strip__content,
+html body .jw-strip:has(.product-page) .jw-strip__content {
+  background: var(--ah-surface) !important;
+  backdrop-filter: blur(var(--ah-blur)) !important;
+  -webkit-backdrop-filter: blur(var(--ah-blur)) !important;
+  border: 1px solid var(--ah-surface-border) !important;
+  border-radius: var(--ah-radius) !important;
+  box-shadow: var(--ah-surface-shadow) !important;
+  max-width: 960px !important;
+  margin: 0 auto !important;
+  padding: 32px !important;
+  box-sizing: border-box !important;
+  color: var(--ah-ink) !important;
+}
+
+/* Prevent nested double-cards inside system/payment/checkout/product wrappers */
+html body .jw-strip:has(.jw-webshop-form) .jw-webshop-form,
+html body .jw-strip:has(.account-page) .account-page,
+html body .jw-strip:has(.product-page) .product-page,
+html body .jw-strip:has(.product-page) .product-page__content {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Crisp typography, links, tables & totals on payment/checkout/order pages */
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content h1,
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content h2,
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content h3,
+html body .jw-webshop-form h1,
+html body .jw-webshop-form h2,
+html body .jw-webshop-form h3,
+html body .account-page h1,
+html body .account-page h2 {
+  color: var(--ah-heading) !important;
+  margin-top: 0 !important;
+  margin-bottom: 14px !important;
+  line-height: 1.25 !important;
+}
+
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content p,
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content li,
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content label,
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content td,
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content th,
+html body .jw-webshop-form p,
+html body .jw-webshop-form label,
+html body .jw-webshop-form .cart-item__price,
+html body .jw-webshop-form .cart__overview,
+html body .account-page p,
+html body .account-page label {
+  color: var(--ah-ink) !important;
+  line-height: 1.6 !important;
+}
+
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content a:not(.jw-btn),
+html body .jw-webshop-form a:not(.jw-btn),
+html body .account-page a:not(.jw-btn) {
+  color: var(--ah-heading) !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content a:not(.jw-btn):hover,
+html body .jw-webshop-form a:not(.jw-btn):hover,
+html body .account-page a:not(.jw-btn):hover {
+  color: var(--ah-accent-hover) !important;
+}
+
+/* Readable white inputs, selects, and radio/payment rows on checkout & account forms */
+html body .jw-webshop-form input[type="text"],
+html body .jw-webshop-form input[type="email"],
+html body .jw-webshop-form input[type="tel"],
+html body .jw-webshop-form input[type="password"],
+html body .jw-webshop-form input[type="number"],
+html body .jw-webshop-form select,
+html body .jw-webshop-form textarea,
+html body .account-page input[type="text"],
+html body .account-page input[type="email"],
+html body .account-page input[type="password"],
+html body .account-page select {
+  background-color: #ffffff !important;
+  color: var(--ah-ink) !important;
+  border: 1px solid rgba(30, 41, 59, 0.24) !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  min-height: 44px;
+  box-sizing: border-box !important;
+}
+
+html body .jw-webshop-form .cart-item {
+  border-bottom: 1px solid rgba(30, 41, 59, 0.12) !important;
+  padding: 14px 0 !important;
+}
+
+@media (max-width: 768px) {
+  html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content-container,
+  html body .jw-strip:has(.jw-webshop-form) .jw-strip__content-container,
+  html body .jw-strip:has([data-checkout-step]) .jw-strip__content-container,
+  html body .jw-strip:has(.account-page) .jw-strip__content-container,
+  html body .jw-strip:has(.product-page) .jw-strip__content-container {
+    padding: 16px 12px 28px 12px !important;
+  }
+
+  html body main .jw-strip:not([id]):not(:has(.jw-tree-node)) .jw-strip__content,
+  html body .jw-strip:has(.jw-webshop-form) .jw-strip__content,
+  html body .jw-strip:has([data-checkout-step]) .jw-strip__content,
+  html body .jw-strip:has(.account-page) .jw-strip__content,
+  html body .jw-strip:has(.product-page) .jw-strip__content {
+    padding: 20px var(--ah-card-pad-mobile) !important;
+  }
+
+  html body .jw-webshop-form .jw-btn,
+  html body .account-page .jw-btn {
     width: 100% !important;
     justify-content: center !important;
     text-align: center !important;
